@@ -1,0 +1,3 @@
+# This file ensures Cloudflare Pages doesn't skip any directories
+# that start with underscores (like _redirects, _headers, etc.)
+# It tells the build process to include all files and folders

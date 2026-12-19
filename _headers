@@ -1,0 +1,79 @@
+# Cloudflare Pages _headers file
+# Place this at the root of your site directory
+
+# ============================================================================
+# CUSTOM DOMAIN REDIRECTS
+# ============================================================================
+# Updated for migration from Netlify to Cloudflare Pages
+# Original site: https://my-website-2cc149.netlify.app
+# New Cloudflare Pages URL: https://my-website.pages.dev
+#                           OR your custom domain: https://your-domain.com
+
+# Redirect old Netlify domain to new Cloudflare Pages URL
+# Configure this in Cloudflare Dashboard > Pages > Redirects
+# Source: https://my-website-2cc149.netlify.app/:splat
+# Destination: https://my-website.pages.dev/$1
+# Status Code: 301 - Permanent Redirect
+#
+# If using a custom domain instead, change destination to:
+# https://your-custom-domain.com/$1
+
+# ============================================================================
+# SECURITY HEADERS
+# ============================================================================
+
+# Security headers for all pages
+/*
+  X-Frame-Options: DENY
+  X-XSS-Protection: 1; mode=block
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://www.google-analytics.com; frame-ancestors 'none'
+
+# ============================================================================
+# CACHING STRATEGIES
+# ============================================================================
+
+# Caching for HTML (short cache, let HTML be fresh)
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+  etag: on
+
+# Caching for CSS, JS, and font files (longer cache with immutability)
+/*.css
+  Cache-Control: public, max-age=31536000, immutable
+  etag: on
+
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
+  etag: on
+
+/*.*
+  Cache-Control: public, max-age=86400
+  etag: on
+
+# ============================================================================
+# RESOURCE-SPECIFIC CACHING
+# ============================================================================
+
+# Image caching - optimized for web
+/assets/images/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Font files - long term caching
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# SVG icons - cache for 1 year
+/assets/*.svg
+  Cache-Control: public, max-age=31536000, immutable
+
+# ============================================================================
+# DNS/TLS SETTINGS (set in Cloudflare dashboard)
+# ============================================================================
+# Recommended Cloudflare settings:
+# - SSL/TLS: Full (strict)
+# - Always Use HTTPS: On
+# - Automatic HTTPS Rewrites: On
+# - Browser Cache TTL: Auto
+# - Always Online: On

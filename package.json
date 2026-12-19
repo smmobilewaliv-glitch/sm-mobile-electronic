@@ -1,0 +1,43 @@
+{
+  "name": "remotion-3d-animation-video-generator",
+  "version": "1.0.0",
+  "description": "Create 3D animation videos using Remotion and Three.js - no AI generators required",
+  "scripts": {
+    "dev": "remotion start",
+    "render": "remotion render",
+    "render-hd": "remotion render -o out/output.mp4 --quality 100",
+    "build": "remotion build",
+    "preview": "remotion preview",
+    "test": "remotion test"
+  },
+  "dependencies": {
+    "@remotion/core": "2.0.0",
+    "@remotion/export": "2.0.0",
+    "@remotion/player": "2.0.0",
+    "@remotion/web-player": "2.0.0",
+    "three": "^0.158.0",
+    "react-three-fiber": "^8.13.5",
+    "drei": "^9.77.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "typescript": "^5.2.2",
+    "typescript-eslint": "^6.10.1",
+    "eslint": "^8.49.0",
+    "eslint-config-remotion": "2.0.0"
+  },
+  "keywords": [
+    "remotion",
+    "video",
+    "3d",
+    "animation",
+    "threejs",
+    "react",
+    "video-generation"
+  ],
+  "author": "Claude Skill Generator",
+  "license": "MIT"
+}

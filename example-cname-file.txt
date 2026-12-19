@@ -1,0 +1,22 @@
+# CNAME FILE FOR CUSTOM DOMAIN (OPTIONAL)
+#
+# If you want to use a custom domain with Cloudflare Pages,
+# create a file named "CNAME" (no extension) in your site's root directory.
+#
+# Cloudflare Pages default URL format:
+# your-site-name.pages.dev
+#
+# Example for your site (without the 2cc149 suffix):
+# my-website.pages.dev
+#
+# Contents of CNAME file:
+# my-website.pages.dev
+#
+# Then in Cloudflare Dashboard:
+# 1. Go to Pages > Your Site > Custom Domains
+# 2. Add your domain
+# 3. Cloudflare will give you DNS records to add at your domain registrar
+#
+# IMPORTANT: DNS records must be added in TWO places:
+# 1. At your domain registrar (if domain is registered elsewhere)
+# 2. Or in Cloudflare DNS if domain is already using Cloudflare nameservers
