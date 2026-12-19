@@ -10,9 +10,9 @@ server. No build step is required.
 
 ## Publish with GitHub Pages
 
-In the repository settings, open **Pages**, select **Deploy from a branch**,
-choose `main` and `/ (root)`, then save. The site is served from the repository
-root.
+In repository settings, open **Pages** and select **GitHub Actions** as the
+deployment source. Then open the **Deploy website to GitHub Pages** workflow in
+the Actions tab and run it. Later pushes to `main` deploy automatically.
 
 ## Contact
 
